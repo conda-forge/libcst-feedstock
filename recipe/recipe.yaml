@@ -82,6 +82,7 @@ tests:
         - libcst/**
         - libcst-${{ version }}.dist-info/**
   - python:
+      pip_check: true
       imports:
         - libcst
         - libcst._nodes
