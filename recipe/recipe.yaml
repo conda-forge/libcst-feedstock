@@ -58,12 +58,14 @@ requirements:
         - setuptools
         - setuptools-rust
         - setuptools-scm
+        - wheel
   host:
     - python
     - pip
     - setuptools
     - setuptools-rust
     - setuptools-scm
+    - wheel
   run:
     - python
     - if: match(python, ">=3.15")
