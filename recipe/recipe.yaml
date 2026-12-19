@@ -41,7 +41,7 @@ build:
         else:
           - cp "${RECIPE_DIR}/cargo-auditable-wrapper.sh" "${BUILD_PREFIX}/bin/"
           - chmod 755 "${BUILD_PREFIX}/bin/cargo-auditable-wrapper.sh"
-      - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check
+      - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check --check-build-dependencies
       - cd native/libcst
       - cargo-bundle-licenses --format=yaml --output=THIRDPARTY.yml
 
@@ -66,17 +66,21 @@ requirements:
     - setuptools-scm
   run:
     - python
-    - if: match(python, ">=3.14")
-      then:
-        - pyyaml >=6.0.3
+    - if: match(python, ">=3.15.*")
+      then: pyyaml >=6.0.4
+    - if: match(python, "3.14.*")
+      then: pyyaml >=6.0.3
     - if: match(python, "3.13.*")
-      then:
-        - pyyaml-ft >=8.0.0
+      then: pyyaml-ft >=8.0.0
     - if: match(python, "<3.13")
-      then:
-        - pyyaml >=5.2
+      then: pyyaml >=5.2
 
 tests:
+  - package_contents:
+      strict: true
+      site_packages:
+        - libcst/**
+        - libcst-${{ version }}.dist-info/**
   - python:
       imports:
         - libcst
